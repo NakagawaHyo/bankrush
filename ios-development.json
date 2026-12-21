@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "environment": "development",
+  "enabled": false,
+  "latest": 54,
+  "minimum": 54,
+  "regions": ["JPN"],
+  "minimumOS": "16.0",
+  "expiresAt": 0
+}
