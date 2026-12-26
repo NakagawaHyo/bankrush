@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>選手名の通報 | BANKRush</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><a href="./">BANKRush</a></header>
+<h1>選手名の通報</h1>
+<p>暴言やなりすましなど、問題のある選手名を見つけた場合は、運営へお知らせください。</p>
+<p id="target" hidden>相手の選手コード　<strong id="code"></strong></p>
+<p><a id="compose" href="mailto:nakagawahyo@gmail.com">通報メールを作成する</a></p>
+<p>相手の表示名（#と4桁の番号を含む）、見かけた日時と画面、通報する理由をお書きください。選手コードがわかる場合は、あわせてお知らせください。</p>
+<p>メールアプリで送信すると、内容と送信元のアドレスが運営に届きます。パスワード、認証コード、購入の明細、実名は記入しないでください。</p>
+<p>メールアプリが開かない場合は、件名を「選手名の通報」としてnakagawahyo@gmail.comへお送りください。</p>
+<h2>招待やプロフィールの閲覧を止めるには</h2>
+<p>ゲーム内で相手のプロフィールを開き、「ブロック」を選んでください。通報だけではブロックされません。</p>
+<footer><a href="privacy.html">プライバシーポリシー</a></footer>
+</main>
+<script>
+(() => {
+  const code = location.hash.slice(1);
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  const known = /^[0-9A-F]{12}$/.test(code);
+  if (known) {
+    document.getElementById("code").textContent = code;
+    document.getElementById("target").hidden = false;
+  }
+  const body = ["相手の選手コード　" + (known ? code : ""), "相手の表示名（#番号を含む）",
+                "見かけた日時と画面", "通報する理由"].join("\r\n\r\n");
+  const link = document.getElementById("compose");
+  link.href += "?subject=" + encodeURIComponent("選手名の通報") + "&body=" + encodeURIComponent(body);
+})();
+</script>
+</body>
+</html>
